@@ -54,16 +54,15 @@ const Footer = () => {
                         </Link>
 
                         <p className="text-white/40 text-[13px] leading-[1.7] mb-5 max-w-[260px]">
-                            349/B1
-Vallam New Colony, Brindha Nagar
-Chengalpattu, Tamil Nadu,<br />
-                             India, 603001
+                            Sakthi Nagar, Thenur,<br />
+                            Chengalpattu, Tamil Nadu,<br />
+                            India, 603003
                         </p>
 
                         <p className="text-white font-bold text-[14px] tracking-[0.02em] mb-2 flex flex-col sm:flex-row gap-2">
-                            <a href="tel:+917418828814" className="hover:text-primary transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded p-1" aria-label="Call Hope Construction at +91 74188 28814">+91 7418828814</a>
+                            <a href="tel:+918012767276" className="hover:text-primary transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded p-1" aria-label="Call Hope Construction at +91 80127 67276">+91 8012767276</a>
                             <span className="hidden sm:inline text-white/50">,</span>
-                            <a href="tel:+919025787074" className="hover:text-primary transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded p-1" aria-label="Call Hope Construction at +91 90257 87074">+91 9025787074</a>
+                            <a href="tel:+917200700907" className="hover:text-primary transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded p-1" aria-label="Call Hope Construction at +91 72007 00907">+91 7200700907</a>
                         </p>
                         <a
                             href="mailto:Hopeconstruction81@gmail.com"

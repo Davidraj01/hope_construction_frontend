@@ -10,7 +10,7 @@ const Contact = () => {
         <>
             <SEO
               title="Contact Hope Construction | Free Quote | Chengalpattu Tamil Nadu"
-              description="Get a free construction quote from Hope Construction. Call +91 7418828814 or fill our form. Serving Tamil Nadu — Chengalpattu, Tambaram, Chennai and surrounding areas."
+              description="Get a free construction quote from Hope Construction. Call +91 8012767276 or fill our form. Serving Tamil Nadu — Chengalpattu, Tambaram, Chennai and surrounding areas."
               canonical="/contact"
               breadcrumbs={[
                 { name: 'Home', url: '/' },

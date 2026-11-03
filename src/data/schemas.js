@@ -13,16 +13,16 @@ export const localBusinessSchema = {
   },
   "image": "https://www.hopeconstruction.co.in/lg/hero-back.webp",
   "description": "Licensed residential and commercial construction company serving Tamil Nadu since 2014.",
-  "telephone": "+91-7418828814",
+  "telephone": "+91-8012767276",
   "email": "Hopeconstruction81@gmail.com",
   "foundingDate": "2014",
   "numberOfEmployees": { "@type": "QuantitativeValue", "value": 50 },
   "address": {
     "@type": "PostalAddress",
-    "streetAddress": "349/B1, Vallam New Colony, Brindha Nagar",
+    "streetAddress": "Sakthi Nagar, Thenur",
     "addressLocality": "Chengalpattu",
     "addressRegion": "Tamil Nadu",
-    "postalCode": "603001",
+    "postalCode": "603003",
     "addressCountry": "IN"
   },
   "geo": {
@@ -84,17 +84,17 @@ export const organizationSchema = {
   "logo": "https://www.hopeconstruction.co.in/logo.png",
   "contactPoint": {
     "@type": "ContactPoint",
-    "telephone": "+91-7418828814",
+    "telephone": "+91-8012767276",
     "contactType": "customer service",
     "areaServed": "IN",
     "availableLanguage": ["English", "Tamil"]
   },
   "address": {
     "@type": "PostalAddress",
-    "streetAddress": "349/B1, Vallam New Colony, Brindha Nagar",
+    "streetAddress": "Sakthi Nagar, Thenur",
     "addressLocality": "Chengalpattu",
     "addressRegion": "Tamil Nadu",
-    "postalCode": "603001",
+    "postalCode": "603003",
     "addressCountry": "IN"
   }
 };

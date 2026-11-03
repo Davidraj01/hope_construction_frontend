@@ -20,7 +20,7 @@ const EnquiryPopup = () => {
         e.preventDefault()
         // Build WhatsApp message
         const text = `Hi, I'm ${formData.name}.%0APhone: ${formData.phone}%0AEmail: ${formData.email}%0AService: ${formData.service}%0AMessage: ${formData.message}`
-        window.open(`https://wa.me/917418828814?text=${text}`, '_blank')
+        window.open(`https://wa.me/917200700907?text=${text}`, '_blank')
         setSubmitted(true)
         setTimeout(() => {
             setSubmitted(false)

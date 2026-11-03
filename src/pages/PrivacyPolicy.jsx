@@ -78,10 +78,10 @@ const PrivacyPolicy = () => {
             </p>
             <div className="bg-gray-50 p-6 border-l-4 border-primary mt-6">
               <p className="font-bold text-dark mb-1">Hope Construction</p>
-              <p className="text-gray-600 mb-1">349/B1 Vallam New Colony, Brindha Nagar</p>
-              <p className="text-gray-600 mb-1">Chengalpattu, Tamil Nadu, India, 603001</p>
+              <p className="text-gray-600 mb-1">Sakthi Nagar, Thenur</p>
+              <p className="text-gray-600 mb-1">Chengalpattu, Tamil Nadu, India, 603003</p>
               <p className="text-gray-600 mt-3 font-medium">Email: Hopeconstruction81@gmail.com</p>
-              <p className="text-gray-600 font-medium">Phone: +91 7418828814, +91 9025787074</p>
+              <p className="text-gray-600 font-medium">Phone: +91 8012767276, +91 7200700907</p>
             </div>
 
           </div>

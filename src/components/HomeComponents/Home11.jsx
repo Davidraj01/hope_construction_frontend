@@ -99,8 +99,8 @@ const Home11 = () => {
                             {/* Phone Box */}
                             <div className="flex-1 bg-[#FFC107] p-8 sm:p-10 lg:pl-20 xl:pl-28 flex flex-col justify-center border-r border-black/5">
                                 <span className="text-[10px] font-bold text-[#111]/70 mb-1 uppercase tracking-widest">Call Us</span>
-                                <a href="tel:+917418828814" className="text-lg sm:text-base md:text-lg xl:text-xl font-black text-[#111] hover:opacity-80 transition-opacity">
-                                    +91 7418828814 <br className="hidden lg:block"/> +91 9025787074
+                                <a href="tel:+918012767276" className="text-lg sm:text-base md:text-lg xl:text-xl font-black text-[#111] hover:opacity-80 transition-opacity">
+                                    +91 8012767276 <br className="hidden lg:block"/> +91 7200700907
                                 </a>
                             </div>
 
