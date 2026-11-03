@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import React, { useState, useEffect } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 
 const EnquiryPopup = () => {
@@ -11,6 +11,22 @@ const EnquiryPopup = () => {
         message: '',
     })
     const [submitted, setSubmitted] = useState(false)
+
+    // Auto-open once per browser session shortly after the site loads
+    useEffect(() => {
+        let alreadyShown = false
+        try {
+            alreadyShown = sessionStorage.getItem('enquiryPopupShown') === '1'
+        } catch { /* storage unavailable */ }
+        if (alreadyShown) return
+        const timer = setTimeout(() => {
+            setIsOpen(true)
+            try {
+                sessionStorage.setItem('enquiryPopupShown', '1')
+            } catch { /* storage unavailable */ }
+        }, 1500)
+        return () => clearTimeout(timer)
+    }, [])
 
     const handleChange = (e) => {
         setFormData({ ...formData, [e.target.name]: e.target.value })
