@@ -12,19 +12,9 @@ const EnquiryPopup = () => {
     })
     const [submitted, setSubmitted] = useState(false)
 
-    // Auto-open once per browser session shortly after the site loads
+    // Auto-open shortly after the home page loads
     useEffect(() => {
-        let alreadyShown = false
-        try {
-            alreadyShown = sessionStorage.getItem('enquiryPopupShown') === '1'
-        } catch { /* storage unavailable */ }
-        if (alreadyShown) return
-        const timer = setTimeout(() => {
-            setIsOpen(true)
-            try {
-                sessionStorage.setItem('enquiryPopupShown', '1')
-            } catch { /* storage unavailable */ }
-        }, 1500)
+        const timer = setTimeout(() => setIsOpen(true), 1000)
         return () => clearTimeout(timer)
     }, [])
 
