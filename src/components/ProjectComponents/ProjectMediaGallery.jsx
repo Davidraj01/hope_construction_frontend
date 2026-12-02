@@ -100,6 +100,18 @@ const forSale2025Photos = [
 
 const projectFolders = [
     {
+        title: '2026 Projects',
+        thumbnail: '/2026%20project/WhatsApp%20Image%202026-12-02%20at%202.59.55%20PM.jpeg',
+        images: [
+            'WhatsApp Image 2026-12-02 at 2.59.55 PM.jpeg',
+            'WhatsApp Image 2026-12-02 at 2.59.56 PM.jpeg',
+            'WhatsApp Image 2026-12-02 at 2.59.56 PM (1).jpeg',
+            'WhatsApp Image 2026-12-02 at 2.59.57 PM.jpeg',
+            'WhatsApp Image 2026-12-02 at 2.59.58 PM.jpeg',
+            'WhatsApp Image 2026-12-02 at 2.59.59 PM.jpeg',
+        ].map((name, index) => ({ src: `/2026%20project/${encodeURIComponent(name)}`, alt: `2026 Project ${index + 1}` })),
+    },
+    {
         title: '2025 Projects',
         thumbnail: '/forsale1.jpeg',
         images: [...completedProjects, ...ongoing2025Photos, ...forSale2025Photos].filter(

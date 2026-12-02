@@ -4,6 +4,7 @@ import Navbar from "./components/layout/Navbar";
 import Footer from "./components/layout/Footer";
 import ScrollToTop from "./components/layout/ScrollToTop";
 import BackToTop from "./components/layout/BackToTop";
+import GuidedChatbot from "./components/Chatbot/GuidedChatbot";
 
 import Home from "./pages/Home";
 const About = lazy(() => import("./pages/About"));
@@ -47,6 +48,7 @@ const App = () => {
       </main>
       <Footer />
       <BackToTop />
+      <GuidedChatbot />
     </>
   );
 };

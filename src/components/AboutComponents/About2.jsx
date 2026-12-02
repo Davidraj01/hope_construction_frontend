@@ -86,7 +86,7 @@ const About2 = () => {
                             whileInView="visible"
                             viewport={{ once: true, amount: 0.3 }}
                             custom={3}
-                            href="#"
+                            href="/contact"
                             className="group inline-flex items-center gap-2 text-[#111] font-bold text-[13px] uppercase tracking-[0.12em] hover:text-[#FFB703] transition-colors duration-300 mb-8 lg:mb-10"
                         >
                             <ArrowUpRightIcon className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />

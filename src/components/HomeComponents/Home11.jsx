@@ -1,5 +1,7 @@
 import React from 'react';
 import { motion } from 'framer-motion';
+import { Link } from 'react-router-dom';
+const MotionLink = motion.create(Link)
 import lasthero from '../../assets/lasthero.png';
 
 const Home11 = () => {
@@ -76,7 +78,7 @@ const Home11 = () => {
                             </motion.p>
 
                             {/* Action Link */}
-                            <motion.button variants={itemVariants} className="flex items-center group cursor-pointer appearance-none bg-transparent border-none p-0">
+                            <MotionLink to="/contact" variants={itemVariants} className="flex items-center group cursor-pointer appearance-none bg-transparent border-none p-0">
                                 <div className="w-10 h-10 rounded-full border border-black flex items-center justify-center mr-4 group-hover:bg-[#FFC107] group-hover:border-[#FFC107] transition-all duration-300">
                                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="square" className="transform group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform">
                                         <path d="M7 17l9.2-9.2M17 17V7H7" />
@@ -85,7 +87,7 @@ const Home11 = () => {
                                 <span className="text-sm font-black text-[#111] uppercase tracking-widest border-b-2 border-transparent group-hover:border-[#FFC107] transition-all">
                                     JOIN US NOW
                                 </span>
-                            </motion.button>
+                            </MotionLink>
                         </motion.div>
 
                         {/* Integrated Contact Row (Pinned to bottom of left col on desktop) */}

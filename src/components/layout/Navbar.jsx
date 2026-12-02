@@ -89,7 +89,7 @@ export default function Navbar() {
             {/* RIGHT: CTA Button (Hidden on small screens) */}
             <div className="hidden lg:flex items-stretch">
               {/* Get In Touch Button */}
-              <Link to="/contact" className="flex items-center bg-dark px-8 py-4 text-white transition-colors duration-300 hover:bg-primary hover:text-dark group font-heading focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary" aria-label="Get in touch with Hope Construction">
+              <Link to="/contact#lets-connect-today" className="flex items-center bg-dark px-8 py-4 text-white transition-colors duration-300 hover:bg-primary hover:text-dark group font-heading focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary" aria-label="Get in touch with Hope Construction">
                 <ArrowUpRightIcon className="mr-2 h-4 w-4 stroke-2 transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1" aria-hidden="true" />
                 <span className="text-sm font-bold uppercase tracking-wide">Get in touch</span>
               </Link>
@@ -120,7 +120,7 @@ export default function Navbar() {
                 );
               })}
               <div className="mt-4 border-t border-surface-light pt-4 pb-2 px-3">
-                <Link to="/contact" className="w-full flex items-center justify-center bg-primary text-dark px-4 py-3 rounded-md font-bold uppercase text-sm font-heading hover:bg-primary-dark transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-primary" aria-label="Get in touch with Hope Construction">
+                <Link to="/contact#lets-connect-today" className="w-full flex items-center justify-center bg-primary text-dark px-4 py-3 rounded-md font-bold uppercase text-sm font-heading hover:bg-primary-dark transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-primary" aria-label="Get in touch with Hope Construction">
                   Get in touch
                 </Link>
               </div>

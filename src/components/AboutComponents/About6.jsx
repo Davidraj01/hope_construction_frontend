@@ -211,7 +211,7 @@ const About6 = () => {
                             whileInView="visible"
                             viewport={{ once: true, amount: 0.3 }}
                             custom={4}
-                            href="#"
+                            href="/project"
                             className="group inline-flex items-center gap-2.5 text-[#111] font-bold text-[13px] uppercase tracking-[0.14em] hover:text-[#FFB703] transition-colors duration-300 mb-10"
                         >
                             <ArrowUpRightIcon className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1" />

@@ -135,7 +135,7 @@ const About5 = () => {
                                         whileInView="visible"
                                         viewport={{ once: true }}
                                         custom={2}
-                                        href="#"
+                                        href="/service"
                                         className="inline-flex items-center gap-2.5 bg-[#FFB703] hover:bg-[#E5A503] text-[#111] font-bold text-[11px] sm:text-[12px] uppercase tracking-[0.14em] px-5 py-3 transition-all duration-300 group"
                                     >
                                         <ArrowUpRightIcon className="w-3.5 h-3.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
@@ -203,7 +203,7 @@ const About5 = () => {
                             whileInView="visible"
                             viewport={{ once: true, amount: 0.3 }}
                             custom={3}
-                            href="#"
+                            href="/contact"
                             className="group inline-flex items-center gap-2.5 text-white font-bold text-[13px] uppercase tracking-[0.14em] hover:text-[#FFB703] transition-colors duration-300 mb-10 lg:mb-14"
                         >
                             <ArrowUpRightIcon className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1" />

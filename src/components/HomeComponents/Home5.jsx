@@ -1,6 +1,6 @@
 import React from 'react'
 import { motion } from 'framer-motion'
-import { ArrowLeftIcon, ArrowRightIcon, ArrowUpRightIcon } from '@heroicons/react/24/outline'
+import { ArrowUpRightIcon } from '@heroicons/react/24/outline'
 import project1 from '../../assets/project1.png'
 import project2 from '../../assets/project2.png'
 import project3 from '../../assets/project3.png'
@@ -61,21 +61,7 @@ const Home5 = () => {
                         </motion.h2>
                     </div>
 
-                    {/* Right: Slider Navigation Arrows */}
-                    <motion.div
-                        initial={{ opacity: 0, x: 20 }}
-                        whileInView={{ opacity: 1, x: 0 }}
-                        viewport={{ once: true }}
-                        transition={{ duration: 0.6, delay: 0.3 }}
-                        className="flex items-center gap-4 lg:pb-4 self-start lg:self-auto"
-                    >
-                        <button className="w-14 h-14 md:w-16 md:h-16 border border-gray-200 flex items-center justify-center text-black hover:bg-[#FFB800] hover:border-[#FFB800] transition-colors duration-300">
-                            <ArrowLeftIcon className="w-6 h-6" />
-                        </button>
-                        <button className="w-14 h-14 md:w-16 md:h-16 border border-gray-200 flex items-center justify-center text-black hover:bg-[#FFB800] hover:border-[#FFB800] transition-colors duration-300">
-                            <ArrowRightIcon className="w-6 h-6" />
-                        </button>
-                    </motion.div>
+
                 </div>
 
                 {/* Projects Grid */}

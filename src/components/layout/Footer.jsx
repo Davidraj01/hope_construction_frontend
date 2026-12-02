@@ -2,38 +2,30 @@ import React from 'react'
 import { Link } from 'react-router-dom'
 
 const quickLinks = [
-    { label: 'Overview', href: '/' },
-    { label: 'Features', href: '/' },
-    { label: 'Solutions', href: '/service' },
-    { label: 'Tutorials', href: '/' },
-    { label: 'Pricing', href: '/' },
+    { label: 'Home', href: '/' },
+    { label: 'About', href: '/about' },
+    { label: 'Services', href: '/service' },
+    { label: 'Projects', href: '/project' },
+    { label: 'Contact', href: '/contact' },
 ]
 
 const companyLinks = [
     { label: 'About Us', href: '/about' },
-    { label: 'Careers', href: '/' },
     { label: 'News', href: '/blog' },
-    { label: 'Media Kit', href: '/' },
     { label: 'Contact', href: '/contact' },
 ]
 
 const resourceLinks = [
     { label: 'Blog', href: '/blog' },
-    { label: 'Help Center', href: '/' },
-    { label: 'Tutorials', href: '/' },
-    { label: 'Support', href: '/contact' },
     { label: 'Services', href: '/service' },
+    { label: 'Support', href: '/contact' },
 ]
 
-const collaborateLinks = [
-    { label: 'Partners', href: '/' },
-    { label: 'Partners Program', href: '/' },
-    { label: 'Affiliate Program', href: '/' },
-    { label: 'Community', href: '/' },
-    { label: 'HR Partner Program', href: '/' },
+const socials = [
+    { label: 'Instagram', href: 'https://www.instagram.com/hope_construction_/' },
+    { label: 'Facebook', href: 'https://www.facebook.com/profile.php?id=61588474895974' },
+    { label: 'WhatsApp', href: 'https://wa.me/917200700907' },
 ]
-
-const socials = ['Facebook', 'Twitter', 'Instagram', 'Pinterest']
 
 const Footer = () => {
     return (
@@ -77,7 +69,6 @@ const Footer = () => {
                     <LinkColumn title="Quick Links" links={quickLinks} color="#FFB703" />
                     <LinkColumn title="Our Company" links={companyLinks} color="#00B4D8" />
                     <LinkColumn title="Resources" links={resourceLinks} color="#06D6A0" />
-                    <LinkColumn title="Collaborate" links={collaborateLinks} color="#EF476F" />
                 </div>
             </div>
 
@@ -88,18 +79,19 @@ const Footer = () => {
                     <div className="flex items-center gap-6">
                         {socials.map((s) => (
                             <a
-                                key={s}
-                                href="#"
+                                key={s.label}
+                                href={s.href}
+                                target="_blank"
+                                rel="noopener noreferrer"
                                 className="text-white/40 text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.14em] hover:text-[#FFB703] transition-colors duration-300"
                             >
-                                {s}
+                                {s.label}
                             </a>
                         ))}
                     </div>
 
-                    {/* Copyright */}
                     <p className="text-white/30 text-[11px] sm:text-[12px] tracking-[0.04em]">
-                        Copyright © 2025 <span className="text-white/60 font-bold">Hope.</span> All rights reserved
+                        Copyright 2025 All rights reserved
                     </p>
 
                     {/* Legal Links */}
@@ -122,21 +114,6 @@ const Footer = () => {
                 </div>
             </div>
 
-            {/* ══════════ GIANT BRAND TEXT ══════════ */}
-            <div className="relative overflow-hidden select-none pointer-events-none h-[280px]">
-                <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 whitespace-nowrap">
-                    <span
-                        className="font-heading font-black uppercase text-[10rem] sm:text-[14rem] md:text-[18rem] lg:text-[22rem] leading-none tracking-[-0.03em]"
-                        style={{
-                            color: 'transparent',
-                            WebkitTextStroke: '4px rgba(255,255,255,0.08)',
-                            textStroke: '4px rgba(255,255,255,0.08)',
-                        }}
-                    >
-                        HOPE
-                    </span>
-                </div>
-            </div>
         </footer>
     )
 }

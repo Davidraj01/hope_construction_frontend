@@ -1,6 +1,7 @@
 import React from 'react'
 import { motion } from 'framer-motion'
 import { ArrowUpRightIcon } from '@heroicons/react/24/solid'
+import { Link } from 'react-router-dom'
 
 const projectsData = [
     {
@@ -71,9 +72,9 @@ const Project2 = () => {
                                 </p>
                                 
                                 {/* Yellow Arrow Button */}
-                                <div className="absolute bottom-0 right-0 w-[50px] h-[50px] bg-[#F5B400] flex items-center justify-center cursor-pointer">
+                                <Link to="/project" className="absolute bottom-0 right-0 w-[50px] h-[50px] bg-[#F5B400] flex items-center justify-center cursor-pointer">
                                     <ArrowUpRightIcon className="w-5 h-5 text-[#111] transform group-hover:translate-x-[2px] group-hover:-translate-y-[2px] transition-transform duration-300" />
-                                </div>
+                                </Link>
                             </div>
                         </div>
                     ))}

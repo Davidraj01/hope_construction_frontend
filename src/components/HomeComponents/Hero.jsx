@@ -79,10 +79,10 @@ const Hero = () => {
                     {/* Premium Buttons */}
                     <motion.div variants={textVariants} className="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 sm:gap-8 w-full sm:w-auto">
                         {/* Primary CTA */}
-                        <button className="group relative inline-flex items-center justify-center px-6 sm:px-8 py-3.5 sm:py-4 font-bold text-[#050505] transition-all duration-300 bg-[#FFB800] hover:bg-white overflow-hidden shadow-md hover:shadow-lg rounded-sm w-full sm:w-auto">
+                        <Link to="/contact" className="group relative inline-flex items-center justify-center px-6 sm:px-8 py-3.5 sm:py-4 font-bold text-[#050505] transition-all duration-300 bg-[#FFB800] hover:bg-white overflow-hidden shadow-md hover:shadow-lg rounded-sm w-full sm:w-auto">
                             <span className="relative z-10 tracking-widest text-xs sm:text-[13px] uppercase">Get Started</span>
                             <div className="absolute inset-0 h-full w-full bg-white/20 translate-y-full group-hover:translate-y-0 transition-transform duration-300 ease-in-out"></div>
-                        </button>
+                        </Link>
 
                         {/* For Sales CTA */}
                         <Link to="/project?tab=sales" className="group relative inline-flex items-center justify-center px-6 sm:px-8 py-3.5 sm:py-4 font-bold transition-all duration-300 border border-white/20 hover:border-[#FFB800] hover:bg-[#FFB800] hover:text-[#050505] text-white overflow-hidden shadow-md hover:shadow-lg rounded-sm w-full sm:w-auto">

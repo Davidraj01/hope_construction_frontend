@@ -12,6 +12,9 @@ export default defineConfig({
     }),
     tailwindcss(),
   ],
+  server: {
+    proxy: { '/api': 'http://localhost:4000' },
+  },
   build: {
     target: ['es2015', 'chrome87'],
   }

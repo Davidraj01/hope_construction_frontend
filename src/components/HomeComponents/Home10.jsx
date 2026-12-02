@@ -1,5 +1,7 @@
 import React from 'react';
 import { motion } from 'framer-motion';
+import { Link } from 'react-router-dom';
+const MotionLink = motion.create(Link)
 
 const Home10 = () => {
     const containerVariants = {
@@ -73,7 +75,7 @@ const Home10 = () => {
                         </motion.p>
 
                         {/* Custom Discover Now Button */}
-                        <motion.button variants={rightVariants} className="flex items-stretch group/btn cursor-pointer mt-2 overflow-hidden shadow-lg">
+                        <MotionLink to="/contact" variants={rightVariants} className="flex items-stretch group/btn cursor-pointer mt-2 overflow-hidden shadow-lg">
                             <div className="bg-white w-14 h-14 md:w-16 md:h-16 flex items-center justify-center transition-colors duration-300 relative z-10">
                                 <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#111" strokeWidth="2.5" strokeLinecap="square" strokeLinejoin="miter" className="transform group-hover/btn:scale-110 group-hover/btn:translate-x-1 group-hover/btn:-translate-y-1 transition-all duration-300">
                                     <path d="M7 17l9.2-9.2M17 17V7H7" />
@@ -84,7 +86,7 @@ const Home10 = () => {
                                     Discover Now
                                 </span>
                             </div>
-                        </motion.button>
+                        </MotionLink>
                     </div>
 
                 </motion.div>

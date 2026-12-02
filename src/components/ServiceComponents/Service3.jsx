@@ -74,7 +74,7 @@ const Service3 = () => {
               results, timely delivery, and exceptional client
               satisfaction every time.
             </p>
-            <a href="#" className="inline-flex items-center text-[#111] font-bold text-[10px] md:text-[11px] tracking-[0.15em] uppercase hover:text-[#FFB703] transition-colors w-full lg:w-auto text-left lg:justify-end">
+            <a href="/contact" className="inline-flex items-center text-[#111] font-bold text-[10px] md:text-[11px] tracking-[0.15em] uppercase hover:text-[#FFB703] transition-colors w-full lg:w-auto text-left lg:justify-end">
               <svg className="w-[11px] h-[11px] mr-[10px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="square">
                 <path d="M7 17L17 7" />
                 <path d="M7 7h10v10" />

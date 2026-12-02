@@ -1,6 +1,8 @@
 import React from 'react'
 import { ArrowUpRightIcon } from '@heroicons/react/24/solid'
 import { motion } from 'framer-motion'
+import { Link } from 'react-router-dom'
+const MotionLink = motion.create(Link)
 
 const Home2 = () => {
     // Using local images for reliability instead of external unsplash
@@ -61,12 +63,12 @@ const Home2 = () => {
                         Founded by Baskar R, with 11+ years of experience in project management. Our construction company provides reliable, high-quality building solutions, combining skilled teams and modern technology to deliver durable projects.
                     </motion.p>
 
-                    <motion.button variants={fadeUpVariants} className="group flex items-center justify-center gap-4 font-bold uppercase text-[13px] tracking-widest hover:text-[#FFB800] transition-colors text-[#0a0a0a]">
+                    <MotionLink to="/contact" variants={fadeUpVariants} className="group flex items-center justify-center gap-4 font-bold uppercase text-[13px] tracking-widest hover:text-[#FFB800] transition-colors text-[#0a0a0a]">
                         <span className="p-2.5 border border-gray-300 group-hover:border-[#FFB800] transition-colors rounded-sm flex items-center justify-center">
                             <ArrowUpRightIcon className="w-4 h-4 text-[#0a0a0a] group-hover:text-[#FFB800] transition-colors" />
                         </span>
                         Join Us Now
-                    </motion.button>
+                    </MotionLink>
                 </motion.div>
             </div>
 
