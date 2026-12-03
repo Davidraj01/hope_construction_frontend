@@ -1,15 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 
-const clientPortraits = [
-    'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=160&h=160&q=80',
-    'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=160&h=160&q=80',
-    'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=160&h=160&q=80',
-    'https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=160&h=160&q=80',
-    'https://images.unsplash.com/photo-1501196354995-cbb51c65aaea?auto=format&fit=crop&w=160&h=160&q=80',
-    'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=160&h=160&q=80',
-];
-
 const Home9 = () => {
     const containerVariants = {
         hidden: { opacity: 0 },
@@ -36,42 +27,36 @@ const Home9 = () => {
             text: "We greatly appreciate the team's commitment to safety, quality, and client satisfaction, making our commercial construction project a complete success.",
             name: "ANITHA RAMESH",
             role: "Property Manager",
-            avatar: clientPortraits[0]
         },
         {
             rating: 5,
             text: "From planning to completion, their dedication, skill, and innovative approach made our building project smooth, efficient, and stress-free entirely.",
             name: "MUTHUKUMAR S.",
             role: "Interior Designer",
-            avatar: clientPortraits[1]
         },
         {
             rating: 5,
             text: "Their expertise, integrity, and attention to detail resulted in a high-quality building, delivered on time and exceeding all expectations remarkably.",
             name: "KARTHIKEYAN V.",
             role: "Real Estate Developer",
-            avatar: clientPortraits[2]
         },
         {
             rating: 5,
             text: "The team exceeded our expectations, providing high-quality materials, excellent workmanship, and reliable communication throughout every stage of our construction process.",
             name: "PRIYADHARSHINI K.",
             role: "Operations Director",
-            avatar: clientPortraits[3]
         },
         {
             rating: 5,
             text: "\u0bb5\u0bc0\u0b9f\u0bc1 \u0b95\u0b9f\u0bcd\u0b9f\u0bc1\u0bae\u0bcd \u0b92\u0bb5\u0bcd\u0bb5\u0bca\u0bb0\u0bc1 \u0ba8\u0bbf\u0bb2\u0bc8\u0baf\u0bbf\u0bb2\u0bc1\u0bae\u0bcd \u0ba4\u0bc6\u0bb3\u0bbf\u0bb5\u0bbe\u0b95 \u0bb5\u0bbf\u0bb3\u0b95\u0bcd\u0b95\u0bbf\u0ba9\u0bbe\u0bb0\u0bcd\u0b95\u0bb3\u0bcd. \u0ba4\u0bb0\u0bae\u0bbe\u0ba9 \u0bb5\u0bc7\u0bb2\u0bc8 \u0b9a\u0bc6\u0baf\u0bcd\u0ba4\u0bc1, \u0b9a\u0bca\u0ba9\u0bcd\u0ba9 \u0ba8\u0bc7\u0bb0\u0ba4\u0bcd\u0ba4\u0bbf\u0bb2\u0bcd \u0baa\u0ba3\u0bbf\u0baf\u0bc8 \u0bae\u0bc1\u0b9f\u0bbf\u0ba4\u0bcd\u0ba4\u0bbe\u0bb0\u0bcd\u0b95\u0bb3\u0bcd.",
-            name: "\u0bb5\u0bbe\u0b9f\u0bbf\u0b95\u0bcd\u0b95\u0bc8\u0baf\u0bbe\u0bb3\u0bb0\u0bcd",
+            name: "கார்த்திகேயன்",
             role: "\u0bb5\u0bc0\u0b9f\u0bcd\u0b9f\u0bc1 \u0b89\u0bb0\u0bbf\u0bae\u0bc8\u0baf\u0bbe\u0bb3\u0bb0\u0bcd",
-            avatar: clientPortraits[4]
         },
         {
             rating: 5,
             text: "\u0b8e\u0b99\u0bcd\u0b95\u0bb3\u0bcd \u0ba4\u0bc7\u0bb5\u0bc8\u0b95\u0bb3\u0bc8 \u0b95\u0bb5\u0ba9\u0bae\u0bbe\u0b95\u0b95\u0bcd \u0b95\u0bc7\u0b9f\u0bcd\u0b9f\u0bc1 \u0b85\u0bb4\u0b95\u0bbe\u0ba9 \u0bb5\u0bc0\u0b9f\u0bcd\u0b9f\u0bc8\u0b95\u0bcd \u0b95\u0b9f\u0bcd\u0b9f\u0bbf\u0ba4\u0bcd \u0ba4\u0ba8\u0bcd\u0ba4\u0bbe\u0bb0\u0bcd\u0b95\u0bb3\u0bcd. \u0b95\u0bc1\u0bb4\u0bc1\u0bb5\u0bbf\u0ba9\u0bcd \u0b92\u0ba4\u0bcd\u0ba4\u0bc1\u0bb4\u0bc8\u0baa\u0bcd\u0baa\u0bc1\u0bae\u0bcd \u0baa\u0ba3\u0bbf\u0baf\u0bbf\u0ba9\u0bcd \u0ba4\u0bb0\u0bae\u0bc1\u0bae\u0bcd \u0bae\u0bbf\u0b95\u0bb5\u0bc1\u0bae\u0bcd \u0ba8\u0ba9\u0bcd\u0bb1\u0bbe\u0b95 \u0b87\u0bb0\u0bc1\u0ba8\u0bcd\u0ba4\u0ba4\u0bc1.",
-            name: "\u0bb5\u0bbe\u0b9f\u0bbf\u0b95\u0bcd\u0b95\u0bc8\u0baf\u0bbe\u0bb3\u0bb0\u0bcd",
+            name: "மீனாட்சி",
             role: "\u0bb5\u0bc0\u0b9f\u0bcd\u0b9f\u0bc1 \u0b89\u0bb0\u0bbf\u0bae\u0bc8\u0baf\u0bbe\u0bb3\u0bb0\u0bcd",
-            avatar: clientPortraits[5]
         }
     ];
 
@@ -155,8 +140,8 @@ const Home9 = () => {
                             <div className="p-6 md:p-8 flex items-center justify-between relative overflow-hidden">
                                 <div className="flex items-center space-x-4">
                                     {/* Avatar */}
-                                    <div className="w-12 h-12 md:w-14 md:h-14 overflow-hidden shadow-sm shrink-0">
-                                        <img src={testimonial.avatar} alt={testimonial.name} loading="lazy" decoding="async" className="w-full h-full object-cover grayscale opacity-80 group-hover:grayscale-0 group-hover:opacity-100 transition-all duration-300" />
+                                    <div aria-hidden="true" className="w-12 h-12 md:w-14 md:h-14 overflow-hidden shadow-sm shrink-0 rounded-full border border-[#e5b900] bg-gradient-to-br from-[#fff4c2] to-[#ffca28] flex items-center justify-center font-bold text-[#111] text-sm">
+                                        {testimonial.name.trim().split(/\s+/).map((part) => part[0]).slice(0, 2).join('')}
                                     </div>
 
                                     {/* Author Info */}

@@ -1,6 +1,8 @@
 import React, { useState, useEffect } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 
+const WHATSAPP_NUMBER = '917200700907'
+
 const EnquiryPopup = () => {
     const [isOpen, setIsOpen] = useState(false)
     const [formData, setFormData] = useState({
@@ -25,8 +27,8 @@ const EnquiryPopup = () => {
     const handleSubmit = (e) => {
         e.preventDefault()
         // Build WhatsApp message
-        const text = `Hi, I'm ${formData.name}.%0APhone: ${formData.phone}%0AEmail: ${formData.email}%0AService: ${formData.service}%0AMessage: ${formData.message}`
-        window.open(`https://wa.me/917200700907?text=${text}`, '_blank')
+        const text = `Hi, I'm ${formData.name}.\nPhone: ${formData.phone}\nEmail: ${formData.email}\nService: ${formData.service}\nMessage: ${formData.message}`
+        window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`, '_blank', 'noopener,noreferrer')
         setSubmitted(true)
         setTimeout(() => {
             setSubmitted(false)

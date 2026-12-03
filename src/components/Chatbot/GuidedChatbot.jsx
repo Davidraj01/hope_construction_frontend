@@ -1,147 +1,186 @@
 import { useEffect, useRef, useState } from 'react'
-import { Link } from 'react-router-dom'
 
-const fallbackQuestions = [
-  { id: 'services', group: 'Services', question: 'What services do you provide?', answer: 'We offer these services:', details: ['Home building: houses, duplexes, and villas.', 'Plans and design: floor plans, 3D views, and approval drawings.', 'Turnkey building: work from the foundation to handover.', 'Structural work: foundations, concrete frames, roofs, and compound walls.', 'Renovation: homes, bathrooms, kitchens, and structural changes.', 'Property help: house and plot sales, advice, and site visits.', 'Interiors: floors, painting, ceilings, and modular kitchens.'], href: '/service', label: 'See all services' },
-  { id: 'house-types', group: 'Services', question: 'What types of homes can you build?', answer: 'We build individual houses, 1 and 2 bedroom homes, duplexes, and villas.', href: '/service', label: 'Home building' },
-  { id: 'planning', group: 'Services', question: 'Can you help plan my home?', answer: 'Yes. We offer floor plans, 3D home views, and building approval drawings.', href: '/service', label: 'Plans and design' },
-  { id: 'turnkey', group: 'Services', question: 'What does turnkey building include?', answer: 'We can manage the build from the foundation to handover.', details: ['Civil work', 'Electrical work', 'Plumbing', 'Flooring', 'Painting'], href: '/service', label: 'Turnkey building' },
-  { id: 'structural', group: 'Services', question: 'What structural work do you do?', answer: 'We build foundations, concrete frames, roof slabs, and compound walls.', href: '/service', label: 'Structural work' },
-  { id: 'renovation', group: 'Services', question: 'Can you renovate my home?', answer: 'Yes. We work on home and bathroom renovations, kitchen updates, and structural changes.', href: '/service', label: 'Renovation work' },
-  { id: 'interiors', group: 'Services', question: 'What interior work do you offer?', answer: 'We do flooring, painting, false ceilings, and modular kitchen installation.', href: '/service', label: 'Interior work' },
-  { id: 'real-estate', group: 'Services', question: 'Can you help me find a plot or property?', answer: 'We offer help with house and plot sales, property advice, and site visits. Ask us about current availability.', href: '/service', label: 'Property services' },
-  { id: 'commercial', group: 'Services', question: 'Do you build commercial properties?', answer: 'Please contact us with your project details. Our team can confirm if we can help.', href: '/contact', label: 'Ask about my project' },
-  { id: 'customize', group: 'Services', question: 'Can I ask about a different project?', answer: 'Yes. Tell us what you want to build, where it is, and what work you need.', href: '/contact', label: 'Talk to our team' },
-  { id: 'projects', group: 'Projects', question: 'Can I see your completed projects?', answer: 'Yes. Visit the Projects page to see our work.', href: '/project', label: 'View projects' },
-  { id: 'experience', group: 'About Hope', question: 'How long have you been building?', answer: 'The website says Hope Construction has worked in Tamil Nadu since 2014.', href: '/about', label: 'About Hope Construction' },
-  { id: 'approach', group: 'About Hope', question: 'How do you support customers?', answer: 'We provide project guidance and clear communication. Contact us to discuss what your project needs.', href: '/about', label: 'How we work' },
-  { id: 'location', group: 'Getting Started', question: 'Where are you based?', answer: 'Our address is Sakthi Nagar, Thenur, Chengalpattu, Tamil Nadu, 603003.', href: '/contact', label: 'Contact us' },
-  { id: 'quote', group: 'Getting Started', question: 'How do I ask for a quote?', answer: 'Send us your contact details and a short description of your project.', details: ['Your name, email, and phone number', 'Project location and type of work', 'Approximate size and preferred timeline, if known'], href: '/contact', label: 'Request a quote' },
-  { id: 'timeline', group: 'Getting Started', question: 'How long will my project take?', answer: 'Timing depends on the project size, design, site, and chosen materials. Contact us to discuss your project.', href: '/contact', label: 'Ask about timing' },
-  { id: 'cost', group: 'Getting Started', question: 'How much will my project cost?', answer: 'There is no fixed price on the website. The cost depends on your project and chosen finishes.', href: '/contact', label: 'Ask about cost' },
-  { id: 'contact', group: 'Getting Started', question: 'How can I contact you?', answer: 'Call us, email us, or send a message through the Contact page.', details: ['+91 8012767276', '+91 7200700907', 'Hopeconstruction81@gmail.com'], href: '/contact', label: 'Contact Hope Construction' },
-  { id: 'hours', group: 'Getting Started', question: 'When are you open?', answer: 'Monday to Saturday: 7 am to 8 pm. Sunday: 8 am to 6 pm.', href: '/contact', label: 'Contact us' },
-  { id: 'blog', group: 'Website Help', question: 'Where can I find construction tips?', answer: 'Visit the Blog page for construction news and guides.', href: '/blog', label: 'Visit the blog' },
-  { id: 'privacy', group: 'Website Help', question: 'Where can I read your privacy policy?', answer: 'The Privacy Policy page has information about privacy on this website.', href: '/privacy-policy', label: 'Read the privacy policy' },
-  { id: 'terms', group: 'Website Help', question: 'Where can I read your terms?', answer: 'The Terms and Conditions page has the website terms.', href: '/terms-conditions', label: 'Read the terms' },
-  { id: 'approval', group: 'Services', question: 'Can you help with building approval?', answer: 'Yes. We prepare building approval drawings and guide you through the process.', href: '/service', label: 'Plans and design' },
-  { id: 'materials', group: 'Getting Started', question: 'Can I choose the materials?', answer: 'Yes. We can discuss material options to suit your design and budget.', href: '/contact', label: 'Discuss materials' },
-  { id: 'service-area', group: 'Getting Started', question: 'Which areas do you serve?', answer: 'We serve Chengalpattu, Tambaram, Chennai, and nearby areas in Tamil Nadu.', href: '/contact', label: 'Check my location' },
-  { id: 'site-visit', group: 'Getting Started', question: 'Can I arrange a site visit?', answer: 'Yes. Contact us with your location to arrange a visit.', href: '/contact', label: 'Arrange a site visit' },
+const WHATSAPP_NUMBER = '917200700907'
+
+// Project facts supplied by HOPE CONSTRUCTION. Unassigned plot sizes remain separate.
+const plots = [
+  { id: 'golden-heaven-plot', name: 'Golden Heaven Plot', area: 1188, location: 'Chengalpattu' },
+  { id: 'sameera-garden-1492', name: 'Sameera Garden', area: 1492, location: 'Chengalpattu' },
+  { id: 'sameera-garden-1670', name: 'Sameera Garden', area: 1670, location: 'Chengalpattu' },
+  { id: 'crown-city', name: 'Crown City', area: 1750, location: 'Chengalpattu' },
 ]
+const houses = [
+  { id: 'the-velora', name: 'The Velora', bhk: 2, description: 'Premium duplex villas · North-facing', area: '800 sq. ft. plot', builtUp: '1,050 sq. ft. built-up', availability: '3 houses advertised as available', location: 'Chengalpattu' },
+  { id: 'golden-heaven-house', name: 'Golden Heaven House', bhk: 2, description: 'Semi-furnished villa', area: '1,134 sq. ft. land', builtUp: '1,050 sq. ft. built-up', location: 'Chengalpattu' },
+]
+const otherPlotSizes = [988, 1453, 2300, 3200]
+const initialData = { category: '', bhk: '', budgetPreference: '', selectedProject: '', selectedPlotSize: '', name: '', phone: '', email: '' }
 
-const followUps = {
-  services: ['house-types', 'planning', 'turnkey', 'renovation', 'interiors', 'real-estate'],
-  'house-types': ['planning', 'turnkey'],
-  planning: ['house-types', 'turnkey'],
-  turnkey: ['structural', 'interiors'],
-  structural: ['renovation', 'turnkey'],
-  renovation: ['interiors', 'structural'],
-  interiors: ['renovation', 'real-estate'],
-  'real-estate': ['location', 'customize'],
-  commercial: ['customize', 'quote'],
-  customize: ['quote', 'timeline'],
-  projects: ['experience', 'services'],
-  experience: ['approach', 'projects'],
-  approach: ['projects', 'contact'],
-  location: ['quote', 'contact'],
-  quote: ['cost', 'timeline', 'contact'],
-  timeline: ['quote', 'cost'],
-  cost: ['quote', 'timeline'],
-  contact: ['hours', 'location'],
-  hours: ['contact', 'location'],
-  blog: ['privacy', 'terms'],
-  privacy: ['terms', 'contact'],
-  terms: ['privacy', 'contact'],
-}
-
-const apiUrl = (import.meta.env.VITE_API_URL || '').replace(/\/$/, '')
+function makeMessage(role, text, extra = {}) { return { id: `${Date.now()}-${Math.random()}`, role, text, ...extra } }
 
 export default function GuidedChatbot() {
   const [open, setOpen] = useState(false)
-  const [questions, setQuestions] = useState(fallbackQuestions)
-  const [selected, setSelected] = useState(null)
-  const answerRef = useRef(null)
-  const questionById = Object.fromEntries(questions.map((item) => [item.id, item]))
-  const groupedQuestions = questions.reduce((groups, item) => {
-    const group = item.group || 'Explore the website'
-    groups[group] = [...(groups[group] || []), item]
-    return groups
-  }, {})
+  const [messages, setMessages] = useState([makeMessage('bot', "Welcome to HOPE CONSTRUCTION! Let's help you find a property that matches your needs."), makeMessage('bot', 'What are you looking for?', { options: ['Plot Only', 'House Only', 'Plot + House'] })])
+  const [data, setData] = useState(initialData)
+  const [step, setStep] = useState('category')
+  const [error, setError] = useState('')
+  const [form, setForm] = useState({ name: '', phone: '+91 ', email: '' })
+  const scrollRef = useRef(null)
+  const inputRef = useRef(null)
 
-  useEffect(() => {
-    fetch(`${apiUrl}/api/chat/questions`)
-      .then((response) => response.ok ? response.json() : Promise.reject())
-      .then((data) => {
-        if (Array.isArray(data.questions) && data.questions.length) {
-          const localById = Object.fromEntries(fallbackQuestions.map((item) => [item.id, item]))
-          setQuestions(data.questions.map((item) => ({ ...item, ...localById[item.id] })))
-        }
-      })
-      .catch(() => {})
-  }, [])
+  useEffect(() => { if (open && scrollRef.current) scrollRef.current.scrollTop = scrollRef.current.scrollHeight }, [messages, open])
 
-  const chooseQuestion = (item) => {
-    setSelected(item)
-    requestAnimationFrame(() => answerRef.current?.scrollIntoView({ behavior: 'smooth', block: 'nearest' }))
+  const add = (text, role = 'bot', extra) => setMessages((items) => [...items, makeMessage(role, text, extra)])
+  const update = (patch) => setData((current) => ({ ...current, ...patch }))
+  const selectProject = (project, plot = null) => {
+    const title = plot ? `${project.name} · ${plot.area.toLocaleString('en-IN')} sq. ft.` : project.name
+    const patch = { selectedProject: project.name, selectedPlotSize: plot ? `${plot.area} sq. ft.` : '' }
+    update(patch)
+    add(title, 'user')
+    add('Great choice. Please share your contact details and our team can help with the next steps.')
+    setStep('contact')
+  }
+  const showContact = (text = 'I can register that requirement for our sales team. Please share your contact details.') => {
+    add(text)
+    setStep('contact')
   }
 
-  return (
-    <div className="fixed bottom-6 right-6 z-[1000] flex flex-col items-end gap-3">
-      {open && (
-        <section className="flex max-h-[min(78dvh,680px)] w-[min(390px,calc(100vw-2rem))] flex-col overflow-hidden rounded-xl border border-[#FFB703]/50 bg-white shadow-2xl shadow-black/30 ring-1 ring-black/10" aria-label="Hope Construction website guide">
-          <div className="relative flex shrink-0 items-center justify-between overflow-hidden bg-gradient-to-br from-[#111111] via-[#30250a] to-[#FFB703] px-5 py-4 text-white">
-            <div className="absolute inset-0 bg-gradient-to-r from-black/35 via-transparent to-white/10" aria-hidden="true" />
-            <div className="relative">
-              <p className="font-heading text-sm font-extrabold uppercase tracking-wide">Hope Construction Guide</p>
-              <p className="mt-1 text-xs text-white/80">Choose a question to find your way</p>
-            </div>
-            <button type="button" onClick={() => { setOpen(false); setSelected(null) }} aria-label="Close website guide" className="relative rounded-full px-2 py-1 text-xl leading-none text-white/80 transition hover:bg-white/15 hover:text-white">X</button>
-          </div>
+  const choose = (choice) => {
+    setError('')
+    add(choice, 'user')
+    if (step === 'category') {
+      const category = choice === 'Plot Only' ? 'Plot Only' : choice === 'House Only' ? 'House Only' : 'Plot + House'
+      update({ ...initialData, category })
+      if (category === 'Plot Only') {
+        add('Here are the named plot options currently listed. Choose a plot to ask our team for details.', 'bot', { projects: plots, otherSizes: otherPlotSizes })
+        setStep('plot')
+      } else {
+        add('What type of home are you looking for?', 'bot', { options: ['1 BHK', '2 BHK', '3 BHK'] })
+        setStep('bhk')
+      }
+      return
+    }
+    if (step === 'bhk') {
+      const bhk = Number.parseInt(choice, 10)
+      update({ bhk })
+      add('What is your preferred budget? House prices are not listed, so you can enter any budget preference for our sales team.', 'bot', { textEntry: true, placeholder: 'e.g. ₹50 lakh or flexible' })
+      setStep('budget')
+      return
+    }
+    if (step === 'house') {
+      selectProject(houses.find((item) => item.id === choice))
+      return
+    }
+  }
 
-          <div className="scrollbar-custom min-h-0 flex-1 space-y-3 overflow-y-auto overscroll-contain bg-gradient-to-b from-[#fffdf7] via-white to-[#fff8e5] p-4" aria-label="Chatbot questions and answers">
-            {selected && (
-              <div ref={answerRef} className="scroll-mt-1 rounded-lg border border-[#e9c35e] border-l-4 border-l-[#FFB703] bg-gradient-to-br from-white to-[#fff3c4] p-4 shadow-sm">
-                <p className="text-xs font-bold uppercase tracking-wide text-[#8a6500]">{selected.question}</p>
-                <p className="mt-2 text-sm leading-relaxed text-gray-800">{selected.answer}</p>
-                {selected.details?.length > 0 && <ul className="mt-2 list-disc space-y-1 pl-5 text-sm leading-relaxed text-gray-800">{selected.details.map((detail) => <li key={detail}>{detail}</li>)}</ul>}
-                <Link to={selected.href} onClick={() => setOpen(false)} className="mt-3 inline-flex items-center rounded-sm bg-gradient-to-r from-[#FFB703] to-[#f6cf58] px-3 py-2 text-xs font-bold uppercase tracking-wide text-[#111] shadow-sm transition hover:brightness-95">{selected.label} <span className="ml-2" aria-hidden="true">&gt;</span></Link>
-                {(followUps[selected.id] || []).length > 0 && (
-                  <div className="mt-4 border-t border-[#ecdcae] pt-3">
-                    <p className="mb-2 text-[10px] font-extrabold uppercase tracking-[0.14em] text-[#8a6500]">Related questions</p>
-                    <div className="space-y-2">
-                      {followUps[selected.id].map((id) => questionById[id]).filter(Boolean).map((item) => (
-                        <button type="button" key={item.id} onClick={() => chooseQuestion(item)} className="block w-full rounded-md border border-[#eadcae] bg-white px-3 py-2 text-left text-xs text-gray-800 transition hover:border-[#FFB703] hover:bg-[#fff7d8] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#FFB703]">{item.question}</button>
-                      ))}
-                    </div>
-                  </div>
-                )}
-              </div>
-            )}
+  const submitText = (event) => {
+    event.preventDefault()
+    const value = inputRef.current?.value.trim()
+    if (!value) return
+    add(value, 'user')
+    if (step === 'budget') {
+      update({ budgetPreference: value })
+      if (data.category === 'Plot + House') {
+        showContact('No dedicated plot + house package is currently confirmed. I can register your preferred requirements so the team can assist.')
+      } else if (data.bhk === 2) {
+        add('These are the documented 2 BHK homes. Choose a home to enquire with our team.', 'bot', { projects: houses })
+        setStep('house')
+      } else {
+        showContact(`No ${data.bhk} BHK configuration is currently listed. I can register your requirement for the sales team.`)
+      }
+    }
+    inputRef.current.value = ''
+  }
 
-            {Object.entries(groupedQuestions).map(([group, items]) => (
-              <div key={group}>
-                <h3 className="mb-2 px-1 text-[10px] font-extrabold uppercase tracking-[0.16em] text-[#8a6500]">{group}</h3>
-                <div className="space-y-2">
-                  {items.map((item) => (
-                    <button type="button" key={item.id} onClick={() => chooseQuestion(item)} aria-pressed={selected?.id === item.id} className="block w-full rounded-md border border-[#eadcae] bg-gradient-to-r from-white to-[#fff9e8] px-3 py-2.5 text-left text-sm text-gray-800 shadow-sm transition hover:border-[#FFB703] hover:from-[#fff7d8] hover:to-[#ffedac] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#FFB703] aria-pressed:border-[#d89b00] aria-pressed:from-[#ffedac]">
-                      {item.question}
-                    </button>
-                  ))}
-                </div>
-              </div>
-            ))}
+  const goBack = () => {
+    setError('')
+    if (step === 'plot' || step === 'bhk') {
+      setMessages((items) => items.slice(0, 2)); setStep('category'); return
+    }
+    if (step === 'budget') {
+      setMessages((items) => [...items.slice(0, 3), makeMessage('bot', 'What type of home are you looking for?', { options: ['1 BHK', '2 BHK', '3 BHK'] })])
+      setStep('bhk'); return
+    }
+    if (step === 'house') {
+      setMessages((items) => [...items.slice(0, 5), makeMessage('bot', 'What is your preferred budget? House prices are not listed, so you can enter any budget preference for our sales team.', { textEntry: true, placeholder: 'e.g. ₹50 lakh or flexible' })])
+      setStep('budget'); return
+    }
+    if (step === 'contact') {
+      if (data.category === 'Plot Only') {
+        const cards = makeMessage('bot', 'Here are the named plot options currently listed. Choose a plot to ask our team for details.', { projects: plots, otherSizes: otherPlotSizes })
+        setMessages((items) => [...items.slice(0, 3), cards]); setStep('plot')
+      } else if (data.category === 'House Only' && data.bhk === 2) {
+        const cards = makeMessage('bot', 'These are the documented 2 BHK homes. Choose a home to enquire with our team.', { projects: houses })
+        setMessages((items) => [...items.slice(0, 7), cards]); setStep('house')
+      } else {
+        setMessages((items) => [...items.slice(0, -1), makeMessage('bot', 'What is your preferred budget? House prices are not listed, so you can enter any budget preference for our sales team.', { textEntry: true, placeholder: 'e.g. ₹50 lakh or flexible' })])
+        setStep('budget')
+      }
+    }
+  }
+  const restart = () => {
+    setData(initialData); setForm({ name: '', phone: '+91 ', email: '' }); setError(''); setStep('category')
+    setMessages([makeMessage('bot', "Welcome to HOPE CONSTRUCTION! Let's help you find a property that matches your needs."), makeMessage('bot', 'What are you looking for?', { options: ['Plot Only', 'House Only', 'Plot + House'] })])
+  }
+
+  const submitLead = (event) => {
+    event.preventDefault()
+    const digits = form.phone.replace(/\D/g, '')
+    if (!form.name.trim() || digits.length < 10 || digits.length > 13 || (form.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email))) {
+      setError('Enter your name, a valid mobile number, and a valid email if provided.')
+      return
+    }
+    setError('')
+    const details = [
+      'Hello HOPE CONSTRUCTION, I would like to enquire about a property.',
+      `Name: ${form.name.trim()}`,
+      `Mobile: ${form.phone.trim()}`,
+      form.email.trim() ? `Email: ${form.email.trim()}` : '',
+      `Category: ${data.category || 'Property enquiry'}`,
+      data.bhk ? `Preferred BHK: ${data.bhk} BHK` : '',
+      data.budgetPreference ? `Budget preference: ${data.budgetPreference}` : '',
+      data.selectedProject ? `Selected project: ${data.selectedProject}` : '',
+      data.selectedPlotSize ? `Plot size: ${data.selectedPlotSize}` : '',
+    ].filter(Boolean).join('\n')
+    window.location.assign(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(details)}`)
+  }
+
+  return <div className="fixed bottom-5 right-4 z-[1000] flex flex-col items-end gap-3 sm:bottom-6 sm:right-6">
+    <section inert={!open} className={`hope-chat-window ${open ? 'hope-chat-open' : 'hope-chat-closed'}`} aria-label="HOPE CONSTRUCTION property assistant" aria-hidden={!open}>
+      <header className="flex shrink-0 items-center justify-between bg-[#111] px-4 py-4 text-white sm:px-5">
+        <div className="flex items-center gap-3"><img src="/logo.webp" alt="" className="h-10 w-10 rounded-full bg-white object-contain p-1" /><div><p className="font-heading text-sm font-bold tracking-wide">HOPE CONSTRUCTION</p><p className="mt-0.5 text-[11px] text-white/70">Hope Is Our Scope · Property assistant</p></div></div>
+        <button type="button" onClick={() => setOpen(false)} aria-label="Close assistant" className="rounded-full p-2 text-xl leading-none text-white/80 hover:bg-white/10">×</button>
+      </header>
+      <main ref={scrollRef} className="hope-chat-scroll min-h-0 flex-1 space-y-3 overflow-y-auto bg-[#f2f2f2] px-3 py-4 sm:px-4" aria-live="polite">
+        {messages.map((message) => <div key={message.id} className={`flex ${message.role === 'user' ? 'justify-end' : 'justify-start'}`}>
+          <div className={`max-w-[94%] rounded-2xl px-3.5 py-3 text-[13px] leading-relaxed shadow-sm ${message.role === 'user' ? 'rounded-br-sm bg-[#171717] text-white' : 'rounded-bl-sm border border-[#e7c555] border-l-[3px] bg-white text-[#292929]'}`}>
+            <p className="whitespace-pre-line">{message.text}</p>
+            {message.options && <div className="mt-3 grid gap-2">{message.options.map((option) => <button key={option} disabled={message !== messages[messages.length - 1]} type="button" onClick={() => choose(option)} className="hope-choice-button rounded-lg border border-[#e4bd32] bg-white px-3 py-2.5 text-left font-semibold text-[#171717] transition hover:bg-[#fff7d8] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#d7b34b] disabled:cursor-default">{option}<span className="float-right text-[#a77d00]">›</span></button>)}</div>}
+            {message.projects && <div className="mt-3 space-y-3">{message.projects.map((project) => {
+              const isPlot = typeof project.area === 'number'
+              const areaLabel = isPlot ? `${project.area.toLocaleString('en-IN')} sq. ft.` : project.area
+              return <article key={project.id} className="overflow-hidden rounded-xl border border-[#e6e0ce] bg-white text-[#333] shadow-sm">
+                <div className="flex items-center justify-between gap-2 border-b border-[#f0e8ce] bg-gradient-to-r from-[#fff9e6] via-white to-[#fff1bd] px-3 py-2"><span className="font-heading text-sm font-bold text-[#171717]">{project.name}</span><span className="shrink-0 rounded-full bg-[#171717] px-2.5 py-1 text-[10px] font-semibold text-[#ffcf36]">{project.location}</span></div>
+                <div className="p-3">
+                  {isPlot ? <><p className="mt-1 text-xs">Plot area <strong>{areaLabel}</strong></p><button disabled={step !== 'plot'} type="button" onClick={() => selectProject(project, project)} className="hope-gold-button mt-3 w-full rounded-lg px-3 py-2 text-xs font-bold text-[#10243d] disabled:opacity-60">Enquire about this plot <span aria-hidden="true">›</span></button></> : <><p className="mt-1 text-xs">{project.description}</p><p className="mt-1 text-xs">{project.area} · {project.builtUp}</p>{project.availability && <p className="mt-1 text-xs">{project.availability}</p>}<p className="mt-1 text-xs font-medium text-slate-500">2 BHK</p><button disabled={step !== 'house'} type="button" onClick={() => selectProject(project)} className="hope-gold-button mt-3 w-full rounded-lg px-3 py-2 text-xs font-bold text-[#10243d] disabled:opacity-60">Enquire about this home <span aria-hidden="true">›</span></button></>}
+              </div></article>
+            })}{message.otherSizes && <div className="rounded-lg border border-[#eadba9] bg-[#fff9e8] p-3 text-xs"><strong className="text-[#171717]">Other advertised plot sizes</strong><p className="mt-1 text-slate-700">{message.otherSizes.map((size) => `${size.toLocaleString('en-IN')} sq. ft.`).join(' · ')}</p><p className="mt-1 text-[10px] text-slate-600">Projects for these sizes are not specified.</p><button type="button" onClick={() => { update({ selectedProject: 'Unassigned advertised plot size' }); add('Unassigned advertised plot size enquiry', 'user'); showContact() }} className="mt-2 font-semibold text-[#171717] underline decoration-[#d7b34b] underline-offset-2">Ask about these sizes</button></div>}</div>}
+            {message.textEntry && <form onSubmit={submitText} className="mt-3 flex gap-2"><input ref={inputRef} aria-label="Budget preference" placeholder={message.placeholder} className="min-w-0 flex-1 rounded-lg border border-slate-300 px-3 py-2 text-xs text-slate-800 outline-none focus:border-[#d7b34b]" /><button className="rounded-lg bg-[#10243d] px-3 text-xs font-bold text-white">Continue</button></form>}
           </div>
-          <div className="flex shrink-0 items-center justify-between border-t border-[#ecdcae] bg-gradient-to-r from-[#171717] to-[#392a05] px-4 py-2 text-[10px] text-white/70">
-            <span>Hope Construction - Website help</span>
-            <span>{questions.length} quick answers</span>
-          </div>
-        </section>
-      )}
-      <button type="button" onClick={() => setOpen((value) => !value)} aria-expanded={open} aria-label={open ? 'Close website guide' : 'Open website guide'} className="flex items-center gap-2 rounded-full border border-white/25 bg-gradient-to-br from-[#FFCB45] via-[#FFB703] to-[#D98D00] px-5 py-4 text-xs font-bold uppercase tracking-widest text-[#111] shadow-xl shadow-[#9f6b00]/30 transition hover:brightness-105 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FFB703]">
-        <svg className="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden="true"><path strokeLinecap="round" strokeLinejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M21 11.5c0 4.14-4.03 7.5-9 7.5a10.4 10.4 0 0 1-4.25-.9L3 20l1.4-3.5A7 7 0 0 1 3 11.5C3 7.36 7.03 4 12 4s9 3.36 9 7.5Z" /></svg>
-        <span className="hidden sm:inline">Website Guide</span>
-      </button>
-    </div>
-  )
+        </div>)}
+        {step === 'contact' && <form onSubmit={submitLead} className="ml-0 mr-auto w-[96%] max-w-[330px] space-y-2 rounded-2xl rounded-bl-sm border border-slate-100 bg-white p-3.5 shadow-sm">
+          <p className="mb-2 text-xs font-bold text-[#10243d]">Your contact details</p>
+          <label className="block text-[11px] font-medium text-slate-600">Name *<input required maxLength={100} value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} className="mt-1 w-full rounded-lg border border-slate-200 px-3 py-2 text-sm text-slate-800 outline-none focus:border-[#d7b34b]" /></label>
+          <label className="block text-[11px] font-medium text-slate-600">Mobile number *<input required type="tel" maxLength={18} value={form.phone} onChange={(e) => setForm({ ...form, phone: e.target.value })} className="mt-1 w-full rounded-lg border border-slate-200 px-3 py-2 text-sm text-slate-800 outline-none focus:border-[#d7b34b]" /></label>
+          <label className="block text-[11px] font-medium text-slate-600">Email (optional)<input type="email" maxLength={150} value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} className="mt-1 w-full rounded-lg border border-slate-200 px-3 py-2 text-sm text-slate-800 outline-none focus:border-[#d7b34b]" /></label>
+          {error && <p role="alert" className="text-xs text-red-700">{error}</p>}
+          <button className="hope-gold-button w-full rounded-lg px-3 py-2.5 text-xs font-bold text-[#171717]">Continue to WhatsApp</button>
+        </form>}
+        {step !== 'category' && step !== 'done' && <div className="flex gap-2 pl-1"><button onClick={goBack} type="button" className="rounded-full border border-slate-300 bg-white px-3 py-1.5 text-[11px] font-semibold text-slate-600 hover:border-[#d7b34b]">‹ Back</button><button onClick={restart} type="button" className="rounded-full border border-slate-300 bg-white px-3 py-1.5 text-[11px] font-semibold text-slate-600 hover:border-[#d7b34b]">Main menu</button></div>}
+      </main>
+      <footer className="flex shrink-0 items-center justify-between border-t border-[#343434] bg-[#171717] px-4 py-2.5 text-[10px] text-white/65"><span>Chengalpattu, Tamil Nadu</span><div className="flex gap-3"><button type="button" onClick={restart} className="font-semibold text-[#ffca28]">Restart</button><a href="tel:+917200700907" className="font-semibold text-[#ffca28]">Call us</a></div></footer>
+    </section>
+    <button type="button" onClick={() => setOpen((value) => !value)} aria-expanded={open} aria-label={open ? 'Close property assistant' : 'Open property assistant'} className="hope-chat-launcher flex items-center gap-2 rounded-full border border-white/20 px-4 py-3.5 text-xs font-bold tracking-wide text-white shadow-xl transition hover:brightness-110 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#d7b34b]"><svg className="h-5 w-5 text-[#e3c15c]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path strokeLinecap="round" strokeLinejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M21 11.5c0 4.14-4.03 7.5-9 7.5a10.4 10.4 0 0 0-4.25-.9L3 20l1.4-3.5A7 7 0 0 1 3 11.5C3 7.36 7.03 4 12 4s9 3.36 9 7.5Z" /></svg><span>{open ? 'Close assistant' : 'Find a property'}</span></button>
+    <style>{`@keyframes hope-chat-enter{from{opacity:0;transform:translateY(14px) scale(.96)}to{opacity:1;transform:translateY(0) scale(1)}}@keyframes hope-chat-glow{0%,100%{box-shadow:0 8px 24px #11111124}50%{box-shadow:0 12px 32px #ffb70370}}@keyframes hope-bubble-in{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}.hope-chat-window{display:flex;flex-direction:column;width:min(410px,calc(100vw - 2rem));height:min(690px,calc(100dvh - 7rem));overflow:hidden;border:1px solid #d7d1bf;border-radius:20px;background:#fff;box-shadow:0 24px 70px #11111138;transform-origin:bottom right;transition:opacity .2s ease,transform .2s ease}.hope-chat-open{animation:hope-chat-enter .24s ease both}.hope-chat-closed{pointer-events:none;opacity:0;transform:translateY(10px) scale(.98)}.hope-chat-window header{background:linear-gradient(110deg,#111 0%,#252525 68%,#5a4711 100%);border-bottom:2px solid #ffb703}.hope-chat-scroll{scrollbar-width:thin;scrollbar-color:#c5b264 transparent}.hope-chat-scroll>div{animation:hope-bubble-in .24s ease both}.hope-choice-button{background:linear-gradient(105deg,#fff 0%,#fff 62%,#fff8df 100%);box-shadow:0 3px 10px #1111110c;transition:transform .18s ease,background .18s ease,box-shadow .18s ease}.hope-choice-button:hover:not(:disabled){transform:translateX(2px);box-shadow:0 5px 14px #ffb70335}.hope-gold-button{background:linear-gradient(110deg,#ffda66,#ffb703 48%,#e9a600);box-shadow:0 5px 16px #d7b34b38;transition:transform .18s ease,filter .18s ease,box-shadow .18s ease}.hope-gold-button:hover{transform:translateY(-1px);filter:saturate(1.12);box-shadow:0 8px 20px #d7b34b55}.hope-chat-launcher{animation:hope-chat-glow 3s ease-in-out infinite;background:linear-gradient(120deg,#111,#303030 58%,#8e6b0c)}@media(max-width:480px){.hope-chat-window{width:calc(100vw - 1.25rem);height:min(690px,calc(100dvh - 6rem));border-radius:16px}}@media(prefers-reduced-motion:reduce){.hope-chat-window,.hope-chat-scroll>div,.hope-gold-button,.hope-choice-button,.hope-chat-launcher{animation:none;transition:none}}`}</style>
+  </div>
 }
